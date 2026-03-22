@@ -20,12 +20,12 @@ export default function FAB({
       style={({ pressed }) => [
         styles.floatingButton,
         position === "right" ? styles.positionRight : styles.positionLeft,
-        pressed ? { opacity: 0.7 } : { opacity: 1 },
+        pressed ? styles.pressed : styles.notPressed,
       ]}
       onPress={onPress}
       onLongPress={onLongPress}
     >
-      <Text style={{ color: "white", fontSize: 20 }}>{label}</Text>
+      <Text style={styles.label}>{label}</Text>
     </Pressable>
   );
 }
@@ -49,5 +49,17 @@ const styles = StyleSheet.create({
   },
   positionLeft: {
     left: 20,
+  },
+
+  pressed: {
+    opacity: 0.7,
+  },
+  notPressed: {
+    opacity: 1,
+  },
+
+  label: {
+    color: "white",
+    fontSize: 20,
   },
 });
