@@ -1,5 +1,4 @@
 import { Text, Pressable, StyleSheet } from "react-native";
-import React from "react";
 
 interface Props {
   label: string;
