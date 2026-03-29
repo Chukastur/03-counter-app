@@ -1,10 +1,18 @@
 import { StatusBar } from "expo-status-bar";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import FAB from "./components/FAB";
 
 export default function App() {
   const [count, setCount] = useState(10);
+
+  const increment = useCallback(() => {
+    setCount((prev) => prev + 1);
+  }, []);
+
+  const reset = useCallback(() => {
+    setCount(0);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -12,12 +20,12 @@ export default function App() {
 
       <FAB
         label="+1"
-        onPress={() => setCount(count + 1)}
-        onLongPress={() => setCount(0)}
+        onPress={increment}
+        onLongPress={reset}
         position="right"
       />
 
-      <FAB label="Reset" onPress={() => setCount(0)} position="left" />
+      <FAB label="Reset" onPress={reset} position="left" />
 
       <StatusBar style="auto" />
     </View>

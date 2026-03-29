@@ -9,7 +9,7 @@ interface Props {
   onLongPress?: () => void;
 }
 
-export default function FAB({
+function FAB({
   label,
   onPress,
   onLongPress,
@@ -29,6 +29,8 @@ export default function FAB({
     </Pressable>
   );
 }
+
+export default React.memo(FAB);
 
 const styles = StyleSheet.create({
   floatingButton: {
